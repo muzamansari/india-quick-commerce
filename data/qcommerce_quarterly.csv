@@ -1,0 +1,19 @@
+quarter,quarter_end,platform,order_value_cr,order_value_metric,dark_stores,adj_ebitda_cr,value_status,source
+Q4FY24,2024-03-31,Instamart,2325,GOV,523,-307,derived (orders x AOV),Swiggy Q4FY25 shareholder letter p7
+Q1FY25,2024-06-30,Instamart,2722,GOV,557,-318,derived (orders x AOV),Swiggy Q4FY25 shareholder letter p7
+Q2FY25,2024-09-30,Instamart,3383,GOV,609,-359,derived (orders x AOV),Swiggy Q2FY26 shareholder letter p7
+Q3FY25,2024-12-31,Instamart,3909,GOV,705,-578,derived (orders x AOV),Swiggy Q2FY26 shareholder letter p7
+Q4FY25,2025-03-31,Instamart,4670,GOV,1021,-840,reported,Swiggy Q4FY25 shareholder letter
+Q1FY26,2025-06-30,Instamart,5655,GOV,1062,-896,derived (orders x AOV),Swiggy Q2FY26 shareholder letter p7
+Q2FY26,2025-09-30,Instamart,7022,GOV,1102,-849,reported,Swiggy Q2FY26 shareholder letter
+Q3FY26,2025-12-31,Instamart,7938,GOV,1136,-908,reported,Swiggy Q3FY26 shareholder letter (via Entrackr / Business Today)
+Q4FY26,2026-03-31,Instamart,7881,GOV,1143,-858,reported,Swiggy Q4FY26 press release (via Inc42)
+Q1FY27,2026-06-30,Instamart,7909,GOV,1171,-778,derived (Q2FY27 GOV / 1.167 QoQ; stores = 1240 - 69),Swiggy Q2FY27 letter (via Upstox / Indian Startup News)
+Q2FY27,2026-09-30,Instamart,9230,GOV,1240,-895,reported,Swiggy Q2FY27 shareholder letter (via Upstox / Indian Startup News)
+Q4FY25,2025-03-31,Blinkit,7363,NOV,1301,-178,derived (Q4FY26 NOV / 1.954 YoY),Eternal letters (via DarkStoreTracker / search coverage)
+Q1FY26,2025-06-30,Blinkit,9201,NOV,1544,-162,derived (Q1FY27 NOV / 1.862 YoY),Eternal letters (via Multibagg / DarkStoreTracker)
+Q2FY26,2025-09-30,Blinkit,11679,NOV,1816,-156,derived (Q2FY27 NOV / 1.793 YoY),Eternal letters (via DarkStoreTracker)
+Q3FY26,2025-12-31,Blinkit,13296,NOV,2027,4,derived (Q4FY26 NOV / 1.082 QoQ),Eternal letters (via DarkStoreTracker)
+Q4FY26,2026-03-31,Blinkit,14386,NOV,2243,37,reported,Eternal Q4FY26 shareholder letter (via DarkStoreTracker)
+Q1FY27,2026-06-30,Blinkit,17132,NOV,2443,102,reported,Eternal Q1FY27 shareholder letter (via Multibagg)
+Q2FY27,2026-09-30,Blinkit,20940,NOV,2751,184,reported,Eternal Q2FY27 shareholder letter (via DarkStoreTracker / Kalkine)

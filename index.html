@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Two ways to win at 10-minute delivery</title>
+<style>
+  :root{
+    --bg:#121417; --bg2:#1a1d21; --line:#2c3036;
+    --text:#efefef; --text2:#a3a3a3; --accent:#ef6a4c;
+    --blinkit:#338ced; --instamart:#e76624;
+    --serif: Georgia, "Iowan Old Style", "Times New Roman", serif;
+    --sans: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--text);font:18px/1.65 var(--sans);-webkit-font-smoothing:antialiased}
+  a{color:var(--text);text-decoration-color:var(--accent);text-underline-offset:3px}
+  header.bar{position:fixed;top:0;left:0;right:0;height:48px;background:#000;display:flex;align-items:center;padding:0 24px;font-size:14px;z-index:20;border-bottom:1px solid #222}
+  header.bar .progress{position:absolute;left:0;bottom:-1px;height:2px;background:var(--accent);width:0}
+
+  /* Hero */
+  .hero{display:grid;grid-template-columns:minmax(320px,38%) 1fr;min-height:100vh;padding-top:48px}
+  .hero .left{background:#0d0f12;padding:8vh 48px;display:flex;flex-direction:column;justify-content:center}
+  .hero h1{font:700 clamp(40px,5vw,64px)/1.08 var(--serif);margin:0 0 24px}
+  .hero .dek{font-size:clamp(19px,1.7vw,24px);line-height:1.45;margin:0 0 28px}
+  .hero .by{font-size:14px;color:var(--text2)}
+  .hero .by b{color:var(--text)}
+  .hero .right{position:relative;display:flex;flex-direction:column;justify-content:center;padding:40px 4vw;background:radial-gradient(ellipse at 60% 40%,#1b2230 0%,var(--bg) 70%)}
+  .dots-legend{display:flex;gap:28px;font-size:14px;color:var(--text2);margin-bottom:14px;flex-wrap:wrap}
+  .dots-legend b{font:700 28px/1 var(--serif);display:block;margin-bottom:4px}
+  .swatch{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:middle}
+  #dots{width:100%;height:auto;max-height:68vh}
+  .hero .caption{font-size:13px;color:var(--text2);margin-top:10px}
+  .scrollhint{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);font-size:12px;color:var(--text2);letter-spacing:.12em;text-transform:uppercase}
+
+  /* Prose */
+  .prose{max-width:720px;margin:0 auto;padding:0 24px}
+  section{padding:72px 0}
+  h2{font:700 clamp(30px,3.4vw,44px)/1.15 var(--serif);margin:0 0 20px}
+  h3{font:700 26px/1.25 var(--serif);margin:40px 0 12px}
+  p{margin:0 0 20px}
+  .quote{border-left:4px solid var(--accent);padding:4px 0 4px 26px;margin:44px 0;font:italic 400 clamp(22px,2.2vw,28px)/1.45 var(--serif)}
+  .quote cite{display:block;font:normal 14px var(--sans);color:var(--text2);margin-top:10px}
+
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;max-width:980px;margin:40px auto 0;padding:0 24px}
+  .stat{background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:24px}
+  .stat .n{font:700 clamp(36px,4vw,52px)/1 var(--serif);margin-bottom:10px}
+  .stat .l{font-size:15px;color:var(--text2);line-height:1.45}
+
+  /* Sidecar scrollytelling */
+  .sidecar{display:grid;grid-template-columns:minmax(300px,40%) 1fr;gap:0;position:relative}
+  .steps{padding:0 40px 30vh 48px}
+  .step{min-height:85vh;display:flex;align-items:center}
+  .step .card{background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:28px 30px;opacity:.35;transition:opacity .4s}
+  .step.active .card{opacity:1}
+  .step .kicker{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-bottom:10px;font-weight:600}
+  .step h3{margin-top:0}
+  .step p:last-child{margin-bottom:0}
+  .graphic{position:sticky;top:48px;height:calc(100vh - 48px);display:flex;flex-direction:column;justify-content:center;padding:24px 4vw 24px 2vw}
+  .graphic .gt{font:700 clamp(20px,1.9vw,26px)/1.25 var(--serif);margin-bottom:4px;min-height:1.3em}
+  .graphic .gs{font-size:14px;color:var(--text2);margin-bottom:12px;min-height:2.6em}
+  .graphic .legend{display:flex;gap:18px;font-size:13px;color:var(--text2);margin-bottom:6px}
+  #chart{width:100%;height:auto;max-height:62vh}
+  .graphic .src{font-size:12px;color:var(--text2);margin-top:8px}
+  .fade{animation:fade .5s ease}
+  @keyframes fade{from{opacity:0}to{opacity:1}}
+  .draw{stroke-dasharray:var(--len);stroke-dashoffset:var(--len);animation:draw 1.1s ease forwards}
+  @keyframes draw{to{stroke-dashoffset:0}}
+  .grow{transform-box:fill-box;animation:grow .7s ease forwards;transform:scaleY(0)}
+  @keyframes grow{to{transform:scaleY(1)}}
+
+  /* Your note placeholder */
+  .note{border:2px dashed var(--accent);border-radius:14px;padding:22px 26px;background:rgba(239,106,76,.06);font-size:16px}
+  .note b{color:var(--accent)}
+
+  .watch{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;max-width:980px;margin:0 auto;padding:0 24px}
+  .watch .card{background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:24px;font-size:16px}
+  .watch .card h4{font:700 20px/1.3 var(--serif);margin:0 0 10px}
+
+  details{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin-top:24px;font-size:14px}
+  summary{cursor:pointer;font-weight:600}
+  table{border-collapse:collapse;width:100%;margin-top:12px;font-size:13px;font-variant-numeric:tabular-nums}
+  th,td{text-align:right;padding:6px 8px;border-bottom:1px solid var(--line)}
+  th:first-child,td:first-child,th:nth-child(2),td:nth-child(2){text-align:left}
+  th{color:var(--text2);font-weight:600}
+  footer{color:var(--text2);font-size:14px;padding:40px 0 80px}
+
+  #tip{position:fixed;pointer-events:none;background:#000;border:1px solid #333;border-radius:8px;padding:8px 10px;font-size:13px;line-height:1.4;opacity:0;transition:opacity .12s;z-index:30;white-space:nowrap}
+
+  @media (max-width:860px){
+    body{font-size:17px}
+    .hero{grid-template-columns:1fr}
+    .hero .left{padding:48px 24px}
+    .hero .right{min-height:70vh}
+    .stats,.watch{grid-template-columns:1fr}
+    .sidecar{grid-template-columns:1fr}
+    .graphic{order:-1;height:auto;top:48px;z-index:5;background:var(--bg);padding:10px 16px 8px;border-bottom:1px solid var(--line);justify-content:flex-start}
+    .graphic .gt{font-size:18px;min-height:0}
+    .graphic .gs{min-height:0;font-size:12px;margin-bottom:4px}
+    .graphic .src{display:none}
+    #chart{max-height:34vh}
+    .steps{padding:0 16px 20vh}
+    .step{min-height:70vh}
+    .step .card{background:rgba(26,29,33,.96)}
+  }
+</style>
+</head>
+<body>
+
+<header class="bar">Two ways to win at 10-minute delivery<div class="progress" id="progress"></div></header>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="left">
+    <h1>Two ways to win at 10-minute delivery</h1>
+    <p class="dek">Blinkit is opening dark stores at a record pace and has started making money. Swiggy's Instamart grew by squeezing more out of each store, but it still loses about ₹900 crore a quarter.</p>
+    <div class="by"><b>By the Data Desk</b><br>December 2026 · Data: Eternal and Swiggy shareholder letters</div>
+  </div>
+  <div class="right">
+    <div class="dots-legend">
+      <div><b style="color:var(--blinkit)">2,751</b><span class="swatch" style="background:var(--blinkit)"></span>Blinkit dark stores</div>
+      <div><b style="color:var(--instamart)">1,240</b><span class="swatch" style="background:var(--instamart)"></span>Instamart dark stores</div>
+    </div>
+    <svg id="dots" role="img" aria-label="Dot grid: 2,751 Blinkit dark stores and 1,240 Instamart dark stores at September 2026"></svg>
+    <div class="caption">Every dot is one dark store, as of 30 September 2026.</div>
+    <div class="scrollhint">Scroll ↓</div>
+  </div>
+</div>
+
+<!-- INTRO -->
+<section>
+  <div class="prose">
+    <p>In the 18 months to September 2026, Blinkit added <b>1,450</b> dark stores, more than two and a half a day. These small, closed-to-the-public warehouses make 10-minute delivery possible. Over the same period, its closest listed rival, Swiggy's Instamart, added <b>219</b>.</p>
+    <p>The two companies are betting on very different routes to profit in India's quick-commerce market. Their latest shareholder letters show which one is working so far.</p>
+  </div>
+  <div class="stats">
+    <div class="stat"><div class="n" style="color:var(--blinkit)">+111%</div><div class="l">Growth in Blinkit's dark stores, March 2025 to September 2026</div></div>
+    <div class="stat"><div class="n" style="color:var(--instamart)">+63%</div><div class="l">Growth in Instamart's order value per store over the same period</div></div>
+    <div class="stat"><div class="n">₹1,079 cr</div><div class="l">The gap between Blinkit's quarterly profit (+₹184 cr) and Instamart's loss (−₹895 cr) in July–September 2026</div></div>
+  </div>
+</section>
+
+<!-- SIDECAR -->
+<div class="sidecar" id="sidecar">
+  <div class="steps">
+    <div class="step" data-step="0"><div class="card">
+      <div class="kicker">1 · The store race</div>
+      <h3>Blinkit more than doubled its network</h3>
+      <p>At the end of September 2026 Blinkit had 2,751 dark stores, more than twice the 1,301 it had 18 months earlier. Its parent Eternal now plans to have more than 3,500 by March 2027 and about 5,000 by March 2028, mostly in smaller cities.</p>
+    </div></div>
+    <div class="step" data-step="1"><div class="card">
+      <div class="kicker">1 · The store race</div>
+      <h3>Instamart hit the brakes</h3>
+      <p>After a building spree that took it from 705 to 1,021 stores in January–March 2025 alone, Instamart nearly stopped expanding. In January–March 2026 it added just seven. It ended September 2026 with 1,240.</p>
+    </div></div>
+    <div class="step" data-step="2"><div class="card">
+      <div class="kicker">2 · Busier stores, or more of them?</div>
+      <h3>Instamart filled the stores it already had</h3>
+      <p>A dark store is a fixed cost. Rent, staff and stock have to be paid for whether it gets 200 orders a day or 2,000. So the number to watch is sales per store.</p>
+      <p>Instamart's order value per store rose <b>63%</b>, from ₹4.6 crore a quarter to ₹7.4 crore. In late 2025 Swiggy said its stores handled about 1,000 orders a day but could handle more than 2,000.</p>
+    </div></div>
+    <div class="step" data-step="3"><div class="card">
+      <div class="kicker">2 · Busier stores, or more of them?</div>
+      <h3>Blinkit grew fast enough to outrun the drag</h3>
+      <p>A new store usually pulls the average down for months while the neighbourhood starts ordering. Even so, Blinkit's sales per store rose <b>34%</b>, because its total order value nearly tripled, from about ₹7,400 crore to ₹20,940 crore a quarter.</p>
+      <p style="font-size:15px;color:var(--text2)">Blinkit reports order value after discounts and Instamart before, so the chart compares growth, not levels.</p>
+    </div></div>
+    <div class="step" data-step="4"><div class="card">
+      <div class="kicker">3 · The profit gap</div>
+      <h3>One is making money. One isn't.</h3>
+      <p>Blinkit's adjusted EBITDA, a measure of operating profit, turned positive in October–December 2025 at ₹4 crore. It reached ₹184 crore in July–September 2026.</p>
+      <p>Instamart lost ₹895 crore in the same quarter, about where it was 18 months earlier. Swiggy blamed discounts to win back lapsed customers and new stores that are not yet fully used.</p>
+    </div></div>
+  </div>
+  <div class="graphic" aria-live="polite">
+    <div class="gt" id="gt"></div>
+    <div class="gs" id="gs"></div>
+    <div class="legend">
+      <span><span class="swatch" style="background:var(--blinkit)"></span>Blinkit</span>
+      <span><span class="swatch" style="background:var(--instamart)"></span>Instamart</span>
+    </div>
+    <svg id="chart" viewBox="0 0 680 430" role="img"></svg>
+    <div class="src">Source: Eternal and Swiggy shareholder letters. Some quarters are calculated from published growth rates (see data table).</div>
+  </div>
+</div>
+
+<!-- GROUND VIEW -->
+<section>
+  <div class="prose">
+    <div class="quote">"Scale explains part of the gap. Blinkit now handles more than twice Instamart's order value, so its fixed costs for technology, marketing and head office are spread across far more orders."</div>
+  </div>
+</section>
+
+<!-- WATCH -->
+<section style="padding-top:0">
+  <div class="prose"><h2>What to watch</h2></div>
+  <div class="watch">
+    <div class="card"><h4>Blinkit's thin margin</h4>Its profit is under 1% of order value, well below the 5–6% Eternal expects once stores mature. And new stores are getting dearer: the estimated cost per store has gone from ₹1 crore to ₹2.5 crore as stores get bigger.</div>
+    <div class="card"><h4>Instamart's unit economics</h4>Its stores are much busier. Now it has to make money from them: its contribution margin, what is left from each order after delivery and discount costs, was still −1% of order value in July–September 2026.</div>
+    <div class="card"><h4>The rest of the field</h4>Zepto is privately held and doesn't publish comparable quarterly figures. Flipkart Minutes and Amazon Now are also competing for the same neighbourhoods.</div>
+  </div>
+  <div class="prose" style="margin-top:44px">
+    <p>In quick commerce, a store only becomes profitable once it is busy enough. Blinkit is betting it can keep opening stores and still keep them busy. Instamart is betting that filling the stores it already has is the cheaper way to profit. <b>So far, Blinkit's bet is paying off.</b></p>
+  </div>
+</section>
+
+<!-- DATA -->
+<footer>
+  <div class="prose">
+    <h3 style="color:var(--text)">Data and method</h3>
+    <p>Figures come from Eternal and Swiggy quarterly shareholder letters and press coverage of them. Blinkit's net order value for Jan–Mar 2025 to Oct–Dec 2025 is back-calculated from published growth rates. Some of Instamart's gross order value is calculated as orders × average order value, which is Swiggy's own definition. Data: <a href="data/qcommerce_quarterly.csv">qcommerce_quarterly.csv</a> · Chart code: <a href="make_charts.py">make_charts.py</a>.</p>
+    <details>
+      <summary>Show the data table</summary>
+      <table id="tbl"></table>
+    </details>
+  </div>
+</footer>
+
+<div id="tip"></div>
+
+<script>
+const Q = ["Q4FY24","Q1FY25","Q2FY25","Q3FY25","Q4FY25","Q1FY26","Q2FY26","Q3FY26","Q4FY26","Q1FY27","Q2FY27"];
+const QL = {Q4FY24:"Jan–Mar 2024",Q1FY25:"Apr–Jun 2024",Q2FY25:"Jul–Sep 2024",Q3FY25:"Oct–Dec 2024",Q4FY25:"Jan–Mar 2025",Q1FY26:"Apr–Jun 2025",Q2FY26:"Jul–Sep 2025",Q3FY26:"Oct–Dec 2025",Q4FY26:"Jan–Mar 2026",Q1FY27:"Apr–Jun 2026",Q2FY27:"Jul–Sep 2026"};
+const SHORT = q => QL[q].replace(/ 20(\d\d)$/, " ’$1");
+// [order value Rs cr, dark stores, adj EBITDA Rs cr, status]
+const D = {
+  Instamart:{metric:"GOV",color:"var(--instamart)",rows:{
+    Q4FY24:[2325,523,-307,"derived"],Q1FY25:[2722,557,-318,"derived"],Q2FY25:[3383,609,-359,"derived"],Q3FY25:[3909,705,-578,"derived"],
+    Q4FY25:[4670,1021,-840,"reported"],Q1FY26:[5655,1062,-896,"derived"],Q2FY26:[7022,1102,-849,"reported"],Q3FY26:[7938,1136,-908,"reported"],
+    Q4FY26:[7881,1143,-858,"reported"],Q1FY27:[7909,1171,-778,"derived"],Q2FY27:[9230,1240,-895,"reported"]}},
+  Blinkit:{metric:"NOV",color:"var(--blinkit)",rows:{
+    Q4FY25:[7363,1301,-178,"derived"],Q1FY26:[9201,1544,-162,"derived"],Q2FY26:[11679,1816,-156,"derived"],Q3FY26:[13296,2027,4,"derived"],
+    Q4FY26:[14386,2243,37,"reported"],Q1FY27:[17132,2443,102,"reported"],Q2FY27:[20940,2751,184,"reported"]}}
+};
+const COMMON = Q.slice(4);
+const fmt = n => n.toLocaleString("en-IN");
+const NS = "http://www.w3.org/2000/svg";
+const el = (tag, attrs={}, parent) => { const e=document.createElementNS(NS,tag); for(const k in attrs) e.setAttribute(k,attrs[k]); if(parent) parent.appendChild(e); return e; };
+
+/* ---------- Hero dot grid ---------- */
+(function dots(){
+  const svg = document.getElementById("dots");
+  const cols = 64, gap = 9, r = 3.1;
+  const rowsB = Math.ceil(2751/cols), rowsI = Math.ceil(1240/cols), sep = 3;
+  const W = cols*gap, H = (rowsB+rowsI+sep)*gap;
+  svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+  const draw = (n, startRow, color, delay) => {
+    const g = el("g",{fill:color},svg);
+    for(let i=0;i<n;i++){
+      const c = el("circle",{cx:(i%cols)*gap+gap/2, cy:(startRow+Math.floor(i/cols))*gap+gap/2, r},g);
+      c.style.opacity = 0;
+      c.style.transition = `opacity .4s ${delay + Math.floor(i/cols)*0.035}s`;
+    }
+    return g;
+  };
+  draw(2751, 0, "var(--blinkit)", 0.1);
+  draw(1240, rowsB+sep, "var(--instamart)", 0.1 + rowsB*0.035);
+  requestAnimationFrame(()=>requestAnimationFrame(()=>svg.querySelectorAll("circle").forEach(c=>c.style.opacity=1)));
+})();
+
+/* ---------- Tooltip ---------- */
+const tip = document.getElementById("tip");
+function hover(node, html){
+  node.addEventListener("mousemove", e => { tip.innerHTML = html; tip.style.opacity = 1;
+    const x = Math.min(e.clientX + 14, innerWidth - tip.offsetWidth - 8); tip.style.left = x+"px"; tip.style.top = (e.clientY + 14)+"px"; });
+  node.addEventListener("mouseleave", () => tip.style.opacity = 0);
+}
+
+/* ---------- Charts ---------- */
+const svg = document.getElementById("chart");
+const W = 680, H = 430, M = {l:58, r:110, t:16, b:44};
+const iw = W-M.l-M.r, ih = H-M.t-M.b;
+
+function axes(xs, yMin, yMax, ticks, yfmt, band){
+  const g = el("g",{},svg);
+  const y = v => M.t + ih - (v-yMin)/(yMax-yMin)*ih;
+  ticks.forEach(t => {
+    el("line",{x1:M.l,x2:M.l+iw,y1:y(t),y2:y(t),stroke: t===0 ? "#666" : "#2c3036","stroke-width":1},g);
+    el("text",{x:M.l-10,y:y(t)+4,"text-anchor":"end",fill:"#a3a3a3","font-size":12},g).textContent = yfmt(t);
+  });
+  const step = band ? iw/xs.length : iw/(xs.length-1 || 1);
+  const xp = i => M.l + (band ? (i+0.5)*step : i*step);
+  const every = xs.length > 8 ? 2 : 1;
+  xs.forEach((q,i) => { if(i % every && i !== xs.length-1) return;
+    const t = el("text",{x:xp(i),y:H-M.b+22,"text-anchor":"middle",fill:"#a3a3a3","font-size":12},g); t.textContent = SHORT(q); });
+  return {y, x: xp, step};
+}
+
+function lineChart({xs, get, yMin, yMax, ticks, yfmt, tipf, endLabel, focus}){
+  svg.innerHTML = ""; svg.classList.remove("fade"); void svg.offsetWidth; svg.classList.add("fade");
+  const {x,y} = axes(xs, yMin, yMax, ticks, yfmt);
+  ["Instamart","Blinkit"].forEach(p => {
+    const pts = xs.map((q,i) => { const v = get(p,q); return v==null?null:[x(i),y(v),q,v]; }).filter(Boolean);
+    const dim = focus && focus !== p;
+    const op = dim ? .25 : 1;
+    const d = pts.map((pt,i)=>(i?"L":"M")+pt[0]+","+pt[1]).join("");
+    const path = el("path",{d,fill:"none",stroke:D[p].color,"stroke-width":2.5,"stroke-linejoin":"round",opacity:op},svg);
+    const len = path.getTotalLength(); path.style.setProperty("--len",len); path.classList.add("draw");
+    pts.forEach(pt => {
+      el("circle",{cx:pt[0],cy:pt[1],r:4.5,fill:D[p].color,stroke:"#121417","stroke-width":2,opacity:op},svg);
+      const hit = el("circle",{cx:pt[0],cy:pt[1],r:14,fill:"transparent"},svg);
+      hover(hit, `<b style="color:${D[p].color}">${p}</b> · ${QL[pt[2]]}<br>${tipf(p,pt[2],pt[3])}`);
+    });
+    const last = pts[pts.length-1];
+    const t = el("text",{x:last[0]+12,y:last[1]+5,fill:"#efefef","font-size":14,"font-weight":600,opacity:op},svg);
+    t.textContent = endLabel(p,last[3]);
+  });
+}
+
+function barChart({xs, get, yMin, yMax, ticks}){
+  svg.innerHTML = ""; svg.classList.remove("fade"); void svg.offsetWidth; svg.classList.add("fade");
+  const {x,y,step} = axes(xs, yMin, yMax, ticks, v=>fmt(v), true);
+  // bars are centred on category slots; shift slots inward
+  const bw = step*0.34;
+  ["Blinkit","Instamart"].forEach((p,k) => {
+    xs.forEach((q,i) => {
+      const v = get(p,q), cx = x(i) + (k ? bw/2+1 : -bw/2-1);
+      const y0 = y(0), y1 = y(v);
+      const r = el("rect",{x:cx-bw/2,y:Math.min(y0,y1),width:bw,height:Math.max(1.5,Math.abs(y1-y0)),rx:3,fill:D[p].color},svg);
+      r.classList.add("grow"); r.style.transformOrigin = `center ${v>=0?"bottom":"top"}`; r.style.animationDelay = (i*0.06)+"s";
+      hover(r, `<b style="color:${D[p].color}">${p}</b> · ${QL[q]}<br>Adjusted EBITDA: ₹${fmt(v)} cr`);
+      if (i === xs.length-1){
+        const t = el("text",{x:cx,y: v>=0 ? y1-8 : y1+18,"text-anchor":"middle",fill:"#efefef","font-size":13,"font-weight":600},svg);
+        t.textContent = (v>0?"+":"")+fmt(v);
+      }
+    });
+  });
+}
+
+const perStore = (p,q) => { const r = D[p].rows[q]; return r ? r[0]/r[1] : null; };
+const idx = (p,q) => { const b = perStore(p,"Q4FY25"), v = perStore(p,q); return v==null?null:v/b*100; };
+
+const STEPS = [
+  { t:"Blinkit has opened stores twice as fast as Instamart", s:"Dark stores at quarter end", focus:"Blinkit",
+    draw: f => lineChart({xs:Q, get:(p,q)=>D[p].rows[q]?.[1] ?? null, yMin:0,yMax:3000,ticks:[0,500,1000,1500,2000,2500,3000],
+      yfmt:v=>fmt(v), tipf:(p,q,v)=>`${fmt(v)} dark stores`, endLabel:(p,v)=>`${p} ${fmt(v)}`, focus:f}) },
+  { t:"Instamart has barely grown its network since early 2025", s:"Dark stores at quarter end", focus:"Instamart" },
+  { t:"Instamart squeezed more out of each store…", s:"Quarterly order value per dark store, Jan–Mar 2025 = 100", focus:"Instamart",
+    draw: f => lineChart({xs:COMMON, get:idx, yMin:90,yMax:170,ticks:[90,100,110,120,130,140,150,160,170],
+      yfmt:v=>v, tipf:(p,q,v)=>`Index ${v.toFixed(0)} · ₹${perStore(p,q).toFixed(2)} cr per store (${D[p].metric})`,
+      endLabel:(p,v)=>`${p} ${v.toFixed(0)}`, focus:f}) },
+  { t:"…while Blinkit opened more stores and still grew per-store sales", s:"Quarterly order value per dark store, Jan–Mar 2025 = 100. Blinkit: net order value; Instamart: gross order value.", focus:"Blinkit" },
+  { t:"Blinkit now turns a profit; Instamart still loses ~₹900 crore a quarter", s:"Adjusted EBITDA, ₹ crore",
+    draw: () => barChart({xs:COMMON, get:(p,q)=>D[p].rows[q][2], yMin:-1000,yMax:250,ticks:[-1000,-800,-600,-400,-200,0,200]}) },
+];
+STEPS[1].draw = STEPS[0].draw; STEPS[3].draw = STEPS[2].draw;
+
+let current = -1;
+function show(i){
+  if (i === current) return; current = i;
+  const s = STEPS[i];
+  document.getElementById("gt").textContent = s.t;
+  document.getElementById("gs").textContent = s.s;
+  svg.setAttribute("aria-label", s.t + ". " + s.s);
+  s.draw(s.focus);
+  document.querySelectorAll(".step").forEach(n => n.classList.toggle("active", +n.dataset.step === i));
+}
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) show(+e.target.dataset.step); }),
+  {rootMargin: matchMedia("(max-width:860px)").matches ? "-75% 0px -20% 0px" : "-45% 0px -45% 0px"});
+document.querySelectorAll(".step").forEach(n => io.observe(n));
+show(0);
+
+/* ---------- Progress bar ---------- */
+addEventListener("scroll", () => {
+  const h = document.documentElement; document.getElementById("progress").style.width = (h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+"%";
+}, {passive:true});
+
+/* ---------- Data table ---------- */
+(function table(){
+  const t = document.getElementById("tbl");
+  t.innerHTML = "<tr><th>Quarter</th><th>Platform</th><th>Order value (₹ cr)</th><th>Metric</th><th>Dark stores</th><th>Adj. EBITDA (₹ cr)</th><th>Order value figure</th></tr>" +
+    Q.flatMap(q => ["Blinkit","Instamart"].map(p => { const r = D[p].rows[q]; if(!r) return "";
+      return `<tr><td>${QL[q]}</td><td>${p}</td><td>${fmt(r[0])}</td><td>${D[p].metric}</td><td>${fmt(r[1])}</td><td>${fmt(r[2])}</td><td>${r[3]}</td></tr>`; })).join("");
+})();
+</script>
+</body>
+</html>
